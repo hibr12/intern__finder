@@ -91,7 +91,7 @@ const Register = () => {
   return (
     <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-lg">
-        <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-xl p-8 sm:p-10 transition-colors">
+        <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-xl p-5 sm:p-10 transition-colors">
           {/* Header */}
           <div className="text-center mb-8">
             <div className="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-indigo-600/20">
@@ -177,7 +177,7 @@ const Register = () => {
         {/* Register as Intern or Host Company */}
         <div className="space-y-2">
           <label className="text-sm font-bold text-zinc-700 dark:text-zinc-300">Register as</label>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
             <label className={`flex items-center gap-2 p-3 border rounded cursor-pointer ${formData.role === 'STUDENT' ? 'bg-indigo-50 dark:bg-indigo-900/30 border-indigo-500' : 'border-zinc-200 dark:border-zinc-700 hover:border-indigo-300'}`}>
               <input
                 type="radio"

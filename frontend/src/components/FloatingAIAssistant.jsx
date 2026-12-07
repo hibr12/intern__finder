@@ -24,7 +24,7 @@ const FloatingAIAssistant = () => {
       {/* Floating Button */}
       <button
         onClick={handleOpen}
-        className="fixed bottom-6 right-6 z-50 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full p-4 shadow-xl transition-all hover:scale-105 active:scale-95"
+        className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-[max(0.75rem,env(safe-area-inset-right))] sm:bottom-6 sm:right-6 z-50 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full p-3 sm:p-4 shadow-xl transition-all hover:scale-105 active:scale-95"
         aria-label="Open AI Assistant"
       >
         <Bot className="w-6 h-6" />
@@ -42,7 +42,7 @@ const FloatingAIAssistant = () => {
           }}
           role="presentation"
         >
-          <div className="relative h-full w-full overflow-hidden bg-white shadow-2xl dark:bg-zinc-900 sm:h-[85vh] sm:max-w-4xl sm:rounded-2xl">
+          <div className="relative h-dvh max-h-full w-full overflow-hidden bg-white shadow-2xl dark:bg-zinc-900 sm:h-[85dvh] sm:max-w-4xl sm:rounded-2xl">
             <AIAssistant onClose={closeModal} />
           </div>
         </div>

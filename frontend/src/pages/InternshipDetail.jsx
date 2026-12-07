@@ -165,18 +165,18 @@ const InternshipDetail = () => {
       {/* Use flex column on mobile, grid on desktop */}
       <div className="flex flex-col lg:grid lg:grid-cols-3 gap-8 lg:gap-12">
         {/* Main Content */}
-        <div className="lg:col-span-2 space-y-8 sm:space-y-12">
+        <div className="min-w-0 lg:col-span-2 space-y-8 sm:space-y-12">
           <section>
             <div className="flex items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
               {internship.companyLogoUrl ? (
-                <img src={getFileUrl(internship.companyLogoUrl)} alt={`${internship.companyName} logo`} className="h-12 w-12 rounded-2xl border border-zinc-200 object-cover dark:border-zinc-700 sm:h-16 sm:w-16" />
+                <img src={getFileUrl(internship.companyLogoUrl)} alt={`${internship.companyName} logo`} className="h-12 w-12 shrink-0 rounded-2xl border border-zinc-200 object-cover dark:border-zinc-700 sm:h-16 sm:w-16" />
               ) : (
-                <div className="w-12 h-12 sm:w-16 sm:h-16 bg-zinc-100 dark:bg-zinc-800 rounded-2xl flex items-center justify-center font-bold text-indigo-600 text-xl sm:text-2xl border border-zinc-200 dark:border-zinc-700">
+                <div className="w-12 h-12 sm:w-16 sm:h-16 shrink-0 bg-zinc-100 dark:bg-zinc-800 rounded-2xl flex items-center justify-center font-bold text-indigo-600 text-xl sm:text-2xl border border-zinc-200 dark:border-zinc-700">
                   {internship.companyName.charAt(0)}
                 </div>
               )}
-              <div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight break-words">
+              <div className="min-w-0 wrap-anywhere">
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight wrap-anywhere">
                   {internship.companyName}
                 </h1>
                 <div className="flex flex-wrap gap-2 sm:gap-4 mt-1">
@@ -192,7 +192,7 @@ const InternshipDetail = () => {
               </div>
             </div>
 
-            <div className="prose prose-zinc dark:prose-invert max-w-none">
+            <div className="prose prose-zinc dark:prose-invert max-w-none wrap-anywhere">
               <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white mb-3">About the Role</h3>
               <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
                 {internship.fullDescription}
@@ -236,8 +236,8 @@ const InternshipDetail = () => {
         </div>
 
         {/* Sidebar Actions – sticky on desktop, normal on mobile */}
-        <div className="space-y-6">
-          <div className="p-5 sm:p-8 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl sm:rounded-3xl shadow-sm lg:sticky lg:top-24">
+        <div className="min-w-0 space-y-6">
+          <div className="p-4 sm:p-6 lg:p-5 xl:p-8 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl sm:rounded-3xl shadow-sm lg:sticky lg:top-24">
             <h4 className="font-bold text-zinc-900 dark:text-white mb-5 text-lg">Ready to apply?</h4>
             <div className="space-y-3">
               {user?.role === "STUDENT" && (hasApplied || applicationSuccess) ? (

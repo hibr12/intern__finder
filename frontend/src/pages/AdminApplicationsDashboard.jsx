@@ -40,23 +40,23 @@ const AdminApplicationsDashboard = () => {
   if (user?.role !== 'ADMIN') return <div className="p-8 text-center">Admin access only</div>;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-12">
-      <h1 className="text-3xl font-bold mb-6">University Admin Applications</h1>
-      <div className="flex gap-2 mb-6">
-        <button onClick={() => setFilter('PENDING')} className={`px-4 py-2 rounded ${filter === 'PENDING' ? 'bg-indigo-600 text-white' : 'bg-gray-200'}`}>Pending</button>
-        <button onClick={() => setFilter('APPROVED')} className={`px-4 py-2 rounded ${filter === 'APPROVED' ? 'bg-indigo-600 text-white' : 'bg-gray-200'}`}>Approved</button>
-        <button onClick={() => setFilter('REJECTED')} className={`px-4 py-2 rounded ${filter === 'REJECTED' ? 'bg-indigo-600 text-white' : 'bg-gray-200'}`}>Rejected</button>
+    <div className="max-w-7xl mx-auto px-4 py-8 sm:py-12">
+      <h1 className="mb-6 text-2xl font-bold sm:text-3xl">University Admin Applications</h1>
+      <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter applications by status">
+        <button onClick={() => setFilter('PENDING')} aria-pressed={filter === 'PENDING'} className={`min-h-11 rounded px-3 py-2 text-sm sm:px-4 ${filter === 'PENDING' ? 'bg-indigo-600 text-white' : 'bg-gray-200'}`}>Pending</button>
+        <button onClick={() => setFilter('APPROVED')} aria-pressed={filter === 'APPROVED'} className={`min-h-11 rounded px-3 py-2 text-sm sm:px-4 ${filter === 'APPROVED' ? 'bg-indigo-600 text-white' : 'bg-gray-200'}`}>Approved</button>
+        <button onClick={() => setFilter('REJECTED')} aria-pressed={filter === 'REJECTED'} className={`min-h-11 rounded px-3 py-2 text-sm sm:px-4 ${filter === 'REJECTED' ? 'bg-indigo-600 text-white' : 'bg-gray-200'}`}>Rejected</button>
       </div>
       {loading ? <Loader2 className="animate-spin" /> : (
         <div className="space-y-6">
           {applications.map(app => (
-            <div key={app._id} className="border rounded-xl p-6">
+            <div key={app._id} className="wrap-anywhere rounded-xl border p-4 sm:p-6">
               <p><strong>Applicant:</strong> {app.applicant.fullName} ({app.applicant.email})</p>
               <p><strong>University:</strong> {app.universityName}</p>
               <p><strong>Reason:</strong> {app.reason}</p>
               <p><strong>Status:</strong> {app.status}</p>
               {app.status === 'PENDING' && (
-                <div className="mt-4 flex gap-3">
+                <div className="mt-4 flex flex-wrap gap-3">
                   <button onClick={() => handleApprove(app._id)} className="bg-green-600 text-white px-4 py-2 rounded">Approve</button>
                   <button onClick={() => handleReject(app._id)} className="bg-red-600 text-white px-4 py-2 rounded">Reject</button>
                 </div>

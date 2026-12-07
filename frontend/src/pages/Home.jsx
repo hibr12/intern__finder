@@ -79,35 +79,35 @@ const Home = () => {
     <div className="bg-white text-zinc-900 dark:bg-zinc-950 dark:text-white">
       <section className="relative isolate overflow-hidden bg-gradient-to-br from-zinc-950 via-indigo-950 to-indigo-900 text-white">
         <div className="pointer-events-none absolute -right-32 -top-32 -z-10 h-96 w-96 rounded-full bg-indigo-400/20 blur-3xl" />
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:px-8 lg:py-28">
+        <div className="mx-auto grid max-w-7xl gap-7 px-4 py-10 sm:gap-10 sm:px-6 sm:py-24 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:px-8 lg:py-28">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-indigo-100">
               <BriefcaseBusiness className="h-4 w-4" />
               Internship opportunities across Ethiopia
             </span>
-            <h1 className="mt-6 max-w-3xl text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 max-w-3xl text-[clamp(2rem,8vw,3rem)] leading-tight font-black tracking-tight sm:text-5xl lg:text-6xl">
               Start your career with experience that matters.
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-indigo-100 sm:text-lg">
               Discover internships, apply directly to host companies, and get practical career guidance with EthioInternAI.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
               <Link
                 to="/internships"
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-indigo-700 transition hover:bg-indigo-50"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-indigo-700 transition hover:bg-indigo-50"
               >
                 Browse internships <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/how-it-works"
-                className="rounded-xl border border-white/25 px-5 py-3 font-bold text-white transition hover:bg-white/10"
+                className="rounded-xl border text-center border-white/25 px-5 py-3 font-bold text-white transition hover:bg-white/10"
               >
                 How it works
               </Link>
             </div>
           </div>
 
-          <div className="rounded-3xl border border-white/15 bg-white/10 p-6 shadow-2xl backdrop-blur sm:p-8">
+          <div className="rounded-3xl border border-white/15 bg-white/10 p-5 shadow-2xl backdrop-blur sm:p-8">
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-indigo-200">
               Your next step
             </p>
@@ -295,16 +295,16 @@ const Home = () => {
               Create a host-company account to publish internship openings and manage applications in one place.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3 lg:justify-end">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:justify-end">
             <Link
               to="/register"
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-indigo-700 transition hover:bg-indigo-50"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-indigo-700 transition hover:bg-indigo-50"
             >
               Join as an employer <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/how-it-works"
-              className="rounded-xl border border-white/30 px-5 py-3 font-bold text-white transition hover:bg-white/10"
+              className="rounded-xl border text-center border-white/30 px-5 py-3 font-bold text-white transition hover:bg-white/10"
             >
               Learn more
             </Link>

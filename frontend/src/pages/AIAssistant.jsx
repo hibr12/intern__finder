@@ -334,7 +334,7 @@ const AIAssistant = ({ onClose }) => {
   );
 
   return (
-    <div className="flex h-full min-h-[480px] min-w-0 flex-col overflow-hidden bg-[#f7f8fc] text-slate-900 dark:bg-[#10111a] dark:text-slate-100">
+    <div className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden bg-[#f7f8fc] text-slate-900 dark:bg-[#10111a] dark:text-slate-100">
       <header className="relative z-10 flex shrink-0 items-center justify-between border-b border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur-xl dark:border-white/10 dark:bg-[#141520]/90 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-500 text-white shadow-lg shadow-indigo-500/25">
@@ -440,7 +440,7 @@ const AIAssistant = ({ onClose }) => {
                     </div>
                   )}
                   <div
-                    className={`max-w-[88%] sm:max-w-[80%] ${
+                    className={`min-w-0 max-w-[88%] wrap-anywhere sm:max-w-[80%] ${
                       isUser
                         ? "rounded-[20px] rounded-br-md bg-gradient-to-br from-indigo-600 to-violet-600 px-4 py-3 text-white shadow-lg shadow-indigo-600/15"
                         : "rounded-[20px] rounded-bl-md border border-slate-200/80 bg-white px-4 py-3.5 text-slate-700 shadow-sm dark:border-white/10 dark:bg-[#1b1c29] dark:text-slate-200"
@@ -476,7 +476,7 @@ const AIAssistant = ({ onClose }) => {
         </div>
       </main>
 
-      <footer className="shrink-0 border-t border-slate-200/80 bg-white/90 px-3 pb-3 pt-3 backdrop-blur-xl dark:border-white/10 dark:bg-[#141520]/95 sm:px-6 sm:pb-4">
+      <footer className="shrink-0 border-t border-slate-200/80 bg-white/90 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl dark:border-white/10 dark:bg-[#141520]/95 sm:px-6 sm:pb-4">
         <div className="mx-auto max-w-3xl">
           {errorMessage && (
             <div role="alert" className="mb-2 flex items-start justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs leading-5 text-rose-700 dark:border-rose-400/20 dark:bg-rose-400/10 dark:text-rose-200">
@@ -551,7 +551,7 @@ const AIAssistant = ({ onClose }) => {
               }}
               placeholder="Ask about internships, CVs, interviews…"
               rows={1}
-              className="max-h-28 min-h-11 flex-1 resize-none bg-transparent px-1 py-3 text-sm text-slate-800 outline-none placeholder:text-slate-400 dark:text-slate-100 dark:placeholder:text-slate-500"
+              className="max-h-28 min-h-11 min-w-0 flex-1 resize-none bg-transparent px-1 py-3 text-sm text-slate-800 outline-none placeholder:text-slate-400 dark:text-slate-100 dark:placeholder:text-slate-500"
               aria-label="Message the AI career assistant"
             />
             <button
